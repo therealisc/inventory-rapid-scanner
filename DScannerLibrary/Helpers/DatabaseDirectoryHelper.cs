@@ -17,9 +17,9 @@ public static class DatabaseDirectoryHelper
 		if (DatabaseDirectory != null)
 		{
 			return DatabaseDirectory;
-		}		
+		}	
+		
 		var drives = DriveInfo.GetDrives();
-		var isLinux = RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
 
 		foreach (var drive in drives)
 		{
