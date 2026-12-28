@@ -16,7 +16,7 @@ var dbfDataAccess = new DbfDataAccess();
 //if (Environment.OSVersion.ToString().Contains("Unix"))
 
 Dbf dbf = new Dbf();
-dbf.Read("articole.dbf");
+dbf.Read("ConsoleScanner/articole.dbf");
 
 foreach(DbfField field in dbf.Fields) {
 	Console.WriteLine(field.Name);
