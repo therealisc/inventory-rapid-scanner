@@ -382,41 +382,20 @@ public class InventoryMovementsLogic
 
                 if (inventory.cod.Trim() == inventoryCode)
                 {
-  	            var inventoryMovement = new InventoryMovementModel()
-		    {
-			cod_art = inventory.cod,
-			gestiune = inventory.denumire
-		    };
+  	            	var inventoryMovement = new InventoryMovementModel()
+		    		{
+						cod_art = inventory.cod,
+						gestiune = inventory.denumire
+		    		};
 
                     inventoryMovements.Add(inventoryMovement);
                 }
             }
         }
 
-	var inventoryName = inventoryMovements.SingleOrDefault();
-
-        //var inventoryExit = new InventoryExitModel
-        //{
-        //    id_u = generatedId,
-        //    id_iesire = exitDocumentId,
-        //    gestiune = inventoryCode,
-        //    den_gest = inventoryName?.gestiune,
-        //    cod = article.cod,
-        //    denumire = article?.denumire,
-        //    cantitate = exitQuantity,
-
-        //    pret_unitar = article.pret_vanz,
-        //    valoare = exitQuantity * article.pret_vanz,
-        //    total = (exitQuantity * article.pret_vanz) + ((article.tva / 100) * article.pret_vanz),
-        //    tva_art = article.tva,
-        //    tva_ded = ((article.tva / 100) * article.pret_vanz),
-        //    cont = "707",
-        //    den_tip = "Marfuri",
-        //    um = "",
-        //    text_supl = $"{currentMultipleInventoryIteration}/{totalQuantity} articol(e) scanat(e) la {DateTime.Now}"
-        //};
-	
-	return 0;
+		var inventoryName = inventoryMovements.SingleOrDefault();
+		
+		return 0;
     }
 
     async Task AddExitToBackupFile(List<InventoryExitModel> inventoryExits)
