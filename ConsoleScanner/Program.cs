@@ -11,14 +11,14 @@ dbf.Read("saga/1000/articole.dbf");
 
 foreach(DbfField field in dbf.Fields) 
 {
-	Console.Write($"{ field.Name }        ");
+	Console.Write($"{ field.Name } ");
 }
 
 foreach(DbfRecord record in dbf.Records) 
 {
 	for(int i = 0;  i < dbf.Fields.Count; i++) 
 	{
-		Console.Write($"{ record[i] }        ");
+		Console.Write($"{ record[i] } ");
 	}
 }
 
