@@ -36,4 +36,4 @@ jobs:
 
     # Run the application
     - name: Run the app
-      run: dotnet run --project DScannerWebApp/RCommerce.WebApp.csproj
+      run: dotnet run --project ConsoleScanner/ConsoleScanner.csproj
