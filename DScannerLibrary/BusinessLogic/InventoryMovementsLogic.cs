@@ -6,7 +6,6 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Text;
 using System;
-using DbfReaderNET;
 using DbfDataReader;
 
 namespace DScannerLibrary.BusinessLogic;
