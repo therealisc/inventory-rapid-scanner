@@ -1,78 +1,48 @@
-﻿using DScannerLibrary.Helpers;
-using DScannerLibrary.Models;
-using DScannerLibrary.BusinessLogic;
-using DScannerLibrary.DataAccess;
 using System;
-using System.Threading;
-using System.Linq;
-
 using dBASE.NET;
 
-var articleSearchLogic = new ArticleSearchLogic();
-var nullDataAccess = new NullDataAccess();
-var dataAccess = new SqliteDataAccess();
-var dbfDataAccess = new DbfDataAccess();
-
-//if (Environment.OSVersion.ToString().Contains("Unix"))
+//var articleSearchLogic = new ArticleSearchLogic();
+//var nullDataAccess = new NullDataAccess();
+//var dataAccess = new SqliteDataAccess();
+//var dbfDataAccess = new DbfDataAccess();
 
 Dbf dbf = new Dbf();
-dbf.Read("ConsoleScanner/articole.dbf");
+dbf.Read("saga/1000/articole.dbf");
 
 foreach(DbfField field in dbf.Fields) {
 	Console.WriteLine(field.Name);
 }
 
-var tableName = "articole";
-var dbfLines = dbfDataAccess.ReadDbf($"{ tableName }.dbf");
+//var tableName = "articole";
+//var dbfLines = dbfDataAccess.ReadDbf($"{ tableName }.dbf");
 
-var storesTable = "gestiuni";
-var dbfStores = dbfDataAccess.ReadDbf($"{ storesTable }.dbf");
+//var storesTable = "gestiuni";
+//var dbfStores = dbfDataAccess.ReadDbf($"{ storesTable }.dbf");
 
 // TODO: refactor
-foreach (var dbfStore in dbfStores)
-{
-	Console.WriteLine(dbfStore.ToString());
-}
+//foreach (var dbfStore in dbfStores)
+//{
+	//Console.WriteLine(dbfStore.ToString());
+//}
 
-string itemName = "";
-string itemBarcode = "";
+//string itemName = "";
+//string itemBarcode = "";
 
-var sql = $@"CREATE TABLE { tableName } (
-		Id int PRIMARY KEY,
-		Name varchar(255) NOT NULL,
-		Barcode varchar(255) NOT NULL
-		);
+//var sql = $@"CREATE TABLE { tableName } (
+		//Id int PRIMARY KEY,
+		//Name varchar(255) NOT NULL,
+		//Barcode varchar(255) NOT NULL
+		//);
 		
-		CREATE TABLE { storesTable } (
-		Id int PRIMARY KEY,
-		Name varchar(255) NOT NULL,
-		Quantity decimal NOT NULL
-		)";
+		//CREATE TABLE { storesTable } (
+		//Id int PRIMARY KEY,
+		//Name varchar(255) NOT NULL,
+		//Quantity decimal NOT NULL
+		//)";
 
-dataAccess.InsertData(sql);
+//dataAccess.InsertData(sql);
 
-int counter = 0;
-foreach (var dbfLine in dbfLines)
-{
-	var lineSplit = dbfLine.ToString().Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-	var nameArray = lineSplit[1].ToString().Split(new char[] { '=' }, StringSplitOptions.RemoveEmptyEntries);
-	var barcodeArray = lineSplit[14].ToString().Split(new char[] { '=' }, StringSplitOptions.RemoveEmptyEntries);
+//int counter = 0;
 
-	itemName = nameArray[1];
-	itemBarcode = barcodeArray[1];
-	
-	//var uniqueId = Guid.NewGuid();
-	counter++;
-	var numberId = $"{counter}";
 
-	sql = $@"INSERT INTO { tableName } (Id, Name, Barcode) 
-		VALUES ({ numberId }, '{ itemName }', '{ itemBarcode }' );
-		
-		-- INSERT INTO { storesTable } ( Id, Name,  )
-		
-		
-		";
-	
-	dataAccess.InsertData(sql);
-}
 return;
