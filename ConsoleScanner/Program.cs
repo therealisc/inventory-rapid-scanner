@@ -13,6 +13,12 @@ foreach(DbfField field in dbf.Fields) {
 	Console.WriteLine(field.Name);
 }
 
+foreach(DbfRecord record in dbf.Records) {
+	for(int i = 0;  i < dbf.Fields.Count; i++) {
+		Console.WriteLine(record[i]);
+	}
+}
+
 //var tableName = "articole";
 //var dbfLines = dbfDataAccess.ReadDbf($"{ tableName }.dbf");
 
