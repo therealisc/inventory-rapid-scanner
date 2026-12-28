@@ -18,7 +18,7 @@ foreach(DbfRecord record in dbf.Records)
 {
 	for(int i = 0;  i < dbf.Fields.Count; i++) 
 	{
-		Console.Write($"{ record[i] } ");
+		Console.Write($"{ record[i] }        ");
 	}
 }
 
