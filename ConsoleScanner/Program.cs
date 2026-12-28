@@ -9,12 +9,15 @@ using dBASE.NET;
 Dbf dbf = new Dbf();
 dbf.Read("saga/1000/articole.dbf");
 
-foreach(DbfField field in dbf.Fields) {
-	Console.WriteLine(field.Name);
+foreach(DbfField field in dbf.Fields) 
+{
+	Console.Write($"{ field.Name } ");
 }
 
-foreach(DbfRecord record in dbf.Records) {
-	for(int i = 0;  i < dbf.Fields.Count; i++) {
+foreach(DbfRecord record in dbf.Records) 
+{
+	for(int i = 0;  i < dbf.Fields.Count; i++) 
+	{
 		Console.WriteLine(record[i]);
 	}
 }
