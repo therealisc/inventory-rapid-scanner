@@ -2,7 +2,6 @@ using System.Data;
 using System.Text;
 using DScannerLibrary.Extensions;
 using DScannerLibrary.Helpers;
-using DbfReaderNET;
 
 namespace DScannerLibrary.DataAccess;
 
