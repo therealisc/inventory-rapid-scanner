@@ -6,12 +6,21 @@ using System;
 using System.Threading;
 using System.Linq;
 
+using dBASE.NET;
+
 var articleSearchLogic = new ArticleSearchLogic();
 var nullDataAccess = new NullDataAccess();
 var dataAccess = new SqliteDataAccess();
 var dbfDataAccess = new DbfDataAccess();
 
 //if (Environment.OSVersion.ToString().Contains("Unix"))
+
+Dbf dbf = new Dbf();
+dbf.Read("articole.dbf");
+
+foreach(DbfField field in dbf.Fields) {
+	Console.WriteLine(field.Name);
+}
 
 var tableName = "articole";
 var dbfLines = dbfDataAccess.ReadDbf($"{ tableName }.dbf");
