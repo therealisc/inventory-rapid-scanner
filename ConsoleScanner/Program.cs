@@ -7,6 +7,11 @@ using dBASE.NET;
 //var dbfDataAccess = new DbfDataAccess();
 
 Dbf dbf = new Dbf();
+DbfRecord record = dbf.CreateRecord();
+record.Data[0] = "HELLO";
+dbf.Write("saga/1000/articole.dbf", DbfVersion.VisualFoxPro);
+
+
 dbf.Read("saga/1000/articole.dbf");
 
 foreach(DbfField field in dbf.Fields) 
