@@ -1,14 +1,9 @@
 using System;
 using dBASE.NET;
 
-//var articleSearchLogic = new ArticleSearchLogic();
-//var nullDataAccess = new NullDataAccess();
-//var dataAccess = new SqliteDataAccess();
-//var dbfDataAccess = new DbfDataAccess();
-
 Dbf dbf = new Dbf();
 dbf.Read("saga/1000/articole.dbf");
-DbfRecord record = dbf.CreateRecord();
+//DbfRecord record = dbf.CreateRecord();
 //record.Data[0] = "HELLO";
 //dbf.Write("saga/1000/articole.dbf", DbfVersion.VisualFoxPro);
 
