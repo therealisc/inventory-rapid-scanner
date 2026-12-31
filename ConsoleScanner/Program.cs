@@ -22,7 +22,7 @@ var field = new DbfField("PERSONAL", DbfFieldType.Character, 12);
 cladiriDbf.Fields.Add(field);
 DbfRecord record = cladiriDbf.CreateRecord();
 
-record.Data[0] = "R";
+//record.Data[0] = "R";
 
 cladiriDbf.Write("saga/1000/cladiri.dbf", DbfVersion.VisualFoxPro);
 
