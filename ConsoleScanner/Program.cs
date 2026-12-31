@@ -30,12 +30,12 @@ Console.WriteLine();
 
 cladiriDbf.Read("saga/1000/cladiri.dbf");
 
-foreach(DbfField field in dbf.Fields) 
+foreach(DbfField field in cladiriDbf.Fields) 
 {
 	Console.Write($"{ field.Name } ");
 }
 
-foreach(DbfRecord record in dbf.Records) 
+foreach(DbfRecord record in cladiriDbf.Records) 
 {
 	for(int i = 0;  i < dbf.Fields.Count; i++) 
 	{
