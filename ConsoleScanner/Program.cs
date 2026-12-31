@@ -18,8 +18,8 @@ foreach(DbfRecord record in dbf.Records)
 }
 
 var cladiriDbf = new Dbf();
-var field = new DbfField("PERSONAL", DbfFieldType.Character, 12);
-cladiriDbf.Fields.Add(field);
+var personalField = new DbfField("PERSONAL", DbfFieldType.Character, 12);
+cladiriDbf.Fields.Add(personalField);
 DbfRecord record = cladiriDbf.CreateRecord();
 
 //record.Data[0] = "R";
