@@ -17,18 +17,18 @@ foreach(DbfRecord record in dbf.Records)
 	}
 }
 
-dbf = new Dbf();
-DbfField field = new DbfField("ID", DbfFieldType.Character, 12);
-dbf.Fields.Add(field);
-DbfRecord record = dbf.CreateRecord();
+var cladiriDbf = new Dbf();
+var field = new DbfField("PERSONAL", DbfFieldType.Character, 12);
+cladiriDbf.Fields.Add(field);
+DbfRecord record = cladiriDbf.CreateRecord();
 
-record.Data[0] = "R8";
-dbf.Write("saga/1000/cladiri.dbf", DbfVersion.VisualFoxPro);
+record.Data[0] = "R";
+
+cladiriDbf.Write("saga/1000/cladiri.dbf", DbfVersion.VisualFoxPro);
 
 Console.WriteLine();
 
-Dbf dbf = new Dbf();
-dbf.Read("saga/1000/cladiri.dbf");
+cladiriDbf.Read("saga/1000/cladiri.dbf");
 
 foreach(DbfField field in dbf.Fields) 
 {
