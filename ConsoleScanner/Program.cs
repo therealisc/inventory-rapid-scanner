@@ -9,8 +9,8 @@ using dBASE.NET;
 Dbf dbf = new Dbf();
 dbf.Read("saga/1000/articole.dbf");
 DbfRecord record = dbf.CreateRecord();
-record.Data[0] = "HELLO";
-dbf.Write("saga/1000/articole.dbf", DbfVersion.VisualFoxPro);
+//record.Data[0] = "HELLO";
+//dbf.Write("saga/1000/articole.dbf", DbfVersion.VisualFoxPro);
 
 foreach(DbfField field in dbf.Fields) 
 {
