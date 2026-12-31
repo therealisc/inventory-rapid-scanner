@@ -22,7 +22,7 @@ var personalField = new DbfField("PERSONAL", DbfFieldType.Character, 12);
 cladiriDbf.Fields.Add(personalField);
 DbfRecord personalRecord = cladiriDbf.CreateRecord();
 
-personalRecord.Data[0] = "R";
+personalRecord.Data[0] = "R8";
 
 cladiriDbf.Write("saga/1000/cladiri.dbf", DbfVersion.VisualFoxPro);
 
@@ -35,10 +35,10 @@ foreach(DbfField field in cladiriDbf.Fields)
 	Console.Write($"{ field.Name } ");
 }
 
-foreach(DbfRecord record in cladiriDbf.Records) 
-{
-	for(int i = 0;  i < dbf.Fields.Count; i++) 
-	{
-		Console.Write($"{ record[i] }        ");
-	}
-}
+//foreach(DbfRecord record in cladiriDbf.Records) 
+//{
+	//for(int i = 0;  i < dbf.Fields.Count; i++) 
+	//{
+		//Console.Write($"{ record[i] }        ");
+	//}
+//}
