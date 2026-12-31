@@ -20,9 +20,9 @@ foreach(DbfRecord record in dbf.Records)
 var cladiriDbf = new Dbf();
 var personalField = new DbfField("PERSONAL", DbfFieldType.Character, 12);
 cladiriDbf.Fields.Add(personalField);
-DbfRecord record = cladiriDbf.CreateRecord();
+DbfRecord personalRecord = cladiriDbf.CreateRecord();
 
-//record.Data[0] = "R";
+personalRecord.Data[0] = "R";
 
 cladiriDbf.Write("saga/1000/cladiri.dbf", DbfVersion.VisualFoxPro);
 
